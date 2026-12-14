@@ -9,19 +9,16 @@ app.use(express.urlencoded({extended:true}))
 app.use(express.static(path.join(__dirname,"public")))
 app.use(express.json())
 
+app.get("/",(req,res)=>{
+    res.render("index")
+})
+app.post("/register",async(req,res)=>{
+    let{userName,email,password,age}= req.body
 
-app.get('/',async(req,res) => {
-    try{
-     const users = await userModel.create({
-        userName:"Ayush singh",
-        email:"ayush@ayush",
-        password:"111222333",
-        age:21,
-     })
-     res.send(users)
-    }catch(err){
-        res.status(500).send("err.message")
-    }
+    const users = await userModel.create({
+        userName,email,password,age
+    })
+    res.send(users)
 })
 
 app.listen(3000,() => {
