@@ -43,19 +43,27 @@ app.post("/register",async(req,res)=>{
     })
 
     res.cookie("token",token,{httpOnly:true})
-    res.status(201).send("Registered and  logged In")
+    res.redirect("/profile")
     })
 
      })
 
      }catch(err){
-        res.status(500).send("errr")
+        res.status(500).send(err.message)
 
      }
     })
+    app.get("/profile", isLoggedIn, async (req, res) => {
+    let user = await userModel.findOne({ email: req.user.email });
+    console.log("PROFILE USER:", user);
+    res.render("profile", { user });
+});
+     
+
     app.get("/login", (req,res) =>{
         res.render("login")
     })
+
     app.post("/login",async(req,res) =>{
         try{
             let {email,password} = req.body
@@ -64,24 +72,36 @@ app.post("/register",async(req,res)=>{
             if(!user){
                 return res.status(400).send("inviled email and password")
             }
-            const isMatch = await bcrypt.compare(password , user.password);
+            const isMatch = await bcrypt.compare(password , user.password );
             if(!isMatch){
                 return res.status(400).send("Invailed email and password")
             }
-            const token = jwt.sign({email:user.email},"ayush",{
+            const token = jwt.sign({email:user.email,userid: user._id},"ayush",{
                 expiresIn:"1d"
             })
             res.cookie("token",token,{httpOnly:true})
-            res.status(201).send("you successfully logged in")
+            res.status(201).redirect("/profile")
 
         }catch(err){
             res.status(500).send(err.message)
         }
     })
     app.get("/logout",(req,res) =>{
-        res.clearCookie("token",{httpOnly:true})
-        res.status(200).send("Logged out")
+
+        res.cookie("token","",
+            {httpOnly:true})
+            res.redirect("/login")   
     })
+
+    function isLoggedIn(req,res,next){
+        if(req.cookies.token === "") res.redirect("/login");
+
+        else{
+            let data = jwt.verify(req.cookies.token,"ayush");
+            req.user = data
+            next()
+        }
+    }
 
 app.listen(3000,() => {
     console.log("server runnig on port 3000")
