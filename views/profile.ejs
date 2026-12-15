@@ -3,40 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
     <div class="w-full min-h-screen bg-zinc-900 text-white p-6">
         <div class="flex justify-end">
-           <a class=" rounded-md px-4 py-2 bg-red-500 mb-5 " href="/logout">Logout</a>
+            <a class="rounded-md px-4 py-2 bg-red-500 hover:bg-red-600 mb-5 text-sm font-medium" href="/logout">Logout</a>
         </div>
-       
-    <h1 class="text-4xl font-bold border-b w-fit mt-10">
-         <span class="text-blue-600">Hello</span>, <%= user ? user.userName : "Guest" %> 👋 </h1>
-         <p> You can  create a new post.</p>
-         <form action="/post" method="POST">
-            <textarea name="content" placeholder="What's on your mind ?" 
-            class=" w-full max-w-lg sm:w-1/3 sm:w-full resize-none rounded-md border-1 bg-transparent border-zinc-300 outline-none focus:border-indigo-500 cursor-pointer mt-4"></textarea>
-            <input type="submit" value="Create New Post" class="px-4 py-2 w-40 bg-blue-700 block  text-sm rounded-lg mt-2 cursor-pointer border border-gray-300 hover:bg-blue-800 hover:border-gray-600  ">
 
-         </form>
-         <div class="posts mt-20">
-         <h3 class="text-zinc-300">Your Posts.</h3>
-         <div class="postcontainer mt-5">
-            <div class="post w-1/3 p-4 rounded-md border  border-zinc-300 bg-zinc-700">
-                <h4 class="text-blue-500 font-bold break-words traking-tight">@SomeUserName</h4>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aperiam minus sunt molestias autem nam, dolore ut quasi </p>
-                <div class="flex  gap-3 mt-5">
-                    <a href="" class="text-sky-600 font-bold hover:text-blue-300">👍Like</a>
-                    <a href="" class="text-sky-600 font-bold">Edit</a>
+        <h1 class="text-4xl font-bold border-b border-zinc-700 pb-2 w-fit mt-6">
+            <span class="text-blue-600">Hello</span>, <%= user ? user.userName : "Guest" %> 👋
+        </h1>
+        <p class="mt-2 text-zinc-300">You can create a new post.</p>
 
-                </div>
+        <form action="/post" method="POST">
+            <textarea
+                name="content"
+                placeholder="What's on your mind?"
+                class="w-full max-w-lg resize-none rounded-md border bg-transparent border-zinc-500 p-3 outline-none focus:border-indigo-500 mt-4"
+            ></textarea>
+            <input
+                type="submit"
+                value="Create New Post"
+                class="px-4 py-2 w-40 bg-blue-700 block text-sm rounded-lg mt-2 cursor-pointer border border-gray-300 hover:bg-blue-800 hover:border-gray-600"
+            >
+        </form>
 
+        <div class="posts mt-16">
+            <h3 class="text-zinc-300 text-lg font-semibold">Your Posts.</h3>
+            <div class="postcontainer mt-5 flex flex-wrap gap-4">
+                <% if (user && user.posts && user.posts.length > 0) { %>
+                    <% user.posts.slice().reverse().forEach(function(post) { %>
+                        <div class="post w-full sm:w-1/3 p-4 rounded-md border border-zinc-600 bg-zinc-800">
+                            <h4 class="text-blue-500 font-bold break-words tracking-tight">@<%= user.userName %></h4>
+                            <p class="mt-2 text-zinc-200 break-words"><%= post.content %></p>
+                            <div class="flex gap-4 mt-5 text-sm">
+                                <a href="" class="text-sky-400 font-bold hover:text-sky-300">👍 Like</a>
+                                <a href="" class="text-sky-400 font-bold hover:text-sky-300">Edit</a>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p class="text-zinc-400 text-sm">No posts yet. Create your first post above.</p>
+                <% } %>
             </div>
-
-         </div>
-         </div>
-</div>
+        </div>
+    </div>
 </body>
 </html>
