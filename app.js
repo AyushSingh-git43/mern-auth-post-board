@@ -2,6 +2,7 @@ const express = require("express")
 const app = express()
 const path = require("path")
 const userModel =  require("./models/user")
+const postModel = require("./models/post")
 const bcrypt = require("bcrypt")
 const cookieParser = require("cookie-parser")
 const jwt = require("jsonwebtoken")
@@ -53,10 +54,28 @@ app.post("/register",async(req,res)=>{
 
      }
     })
-    app.get("/profile", isLoggedIn, async (req, res) => {
+    app.get("/profile",isLoggedIn,async (req, res) => {
     let user = await userModel.findOne({ email: req.user.email });
     console.log("PROFILE USER:", user);
     res.render("profile", { user });
+});
+   app.post("/post", isLoggedIn, async (req, res) => {
+    try {
+        let user = await userModel.findOne({ email: req.user.email });
+        let { content } = req.body;
+
+        let post = await postModel.create({
+            user: user._id,
+            content
+        });
+
+        user.posts.push(post._id);
+        await user.save();
+
+        res.redirect("/profile");
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
      
 

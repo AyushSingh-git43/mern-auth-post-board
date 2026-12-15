@@ -15,8 +15,8 @@
     <h1 class="text-4xl font-bold border-b w-fit mt-10">
          <span class="text-blue-600">Hello</span>, <%= user ? user.userName : "Guest" %> 👋 </h1>
          <p> You can  create a new post.</p>
-         <form action="">
-            <textarea placeholder="What's on your mind ?" 
+         <form action="/post" method="POST">
+            <textarea name="content" placeholder="What's on your mind ?" 
             class=" w-full max-w-lg sm:w-1/3 sm:w-full resize-none rounded-md border-1 bg-transparent border-zinc-300 outline-none focus:border-indigo-500 cursor-pointer mt-4"></textarea>
             <input type="submit" value="Create New Post" class="px-4 py-2 w-40 bg-blue-700 block  text-sm rounded-lg mt-2 cursor-pointer border border-gray-300 hover:bg-blue-800 hover:border-gray-600  ">
 
