@@ -18,7 +18,8 @@
         <div class="flex flex-col gap-1.5">
 
         <label for="email" class="text-zinc-300 text-sm">Email:</label>
-        <input id="email" type="email" name="email" placeholder="Email" 
+        <input id="email" type="email" name="email" placeholder="Email"
+        required 
         class="rounded-lg px-4 py-2 border-2 border-gray-400 focus:border-indigo-500 outline-none bg-zinc-900 ">
          </div>
 
@@ -26,11 +27,12 @@
 
         <label for="password" class="text-zinc-300 text-sm">Password:</label>
         <input id="password" type="password" name="password" placeholder="Password" 
+        required
         class="rounded-lg px-4 py-2 border-2 border-gray-400 focus:border-indigo-500 outline-none bg-zinc-900 ">
          </div>
 
          <button type="submit" 
-         class="text-xl font-semibold rounded-lg px-4 py-2 bg-blue-600 hover:bg-blue-700 mt-4"
+         class="text-xl font-semibold rounded-lg px-4 py-2 bg-blue-600 hover:bg-blue-700 mt-4 cursor-pointer"
          >LogIn</button>
         </form>
         </div>
