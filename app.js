@@ -91,6 +91,41 @@ app.post("/register",async(req,res)=>{
         res.status(500).send(err.message);
     }
 });
+ app.get("/edit/:id", isLoggedIn, async (req, res) => {
+  try {
+    const post = await postModel.findById(req.params.id).populate("user");
+    if (!post) {
+      return res.status(404).send("Post not found");
+    }
+
+    if (post.user._id.toString() !== req.user.userid) {
+      return res.status(403).send("Not authorized to edit this post");
+    }
+
+    res.render("edit", { post });
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
+});
+
+app.post("/update/:id", isLoggedIn, async (req, res) => {
+  try {
+    const post = await postModel.findById(req.params.id);
+    if (!post) {
+      return res.status(404).send("Post not found");
+    }
+
+    if (post.user.toString() !== req.user.userid) {
+      return res.status(403).send("Not authorized to edit this post");
+    }
+
+    post.content = req.body.content;
+    await post.save();
+    res.redirect("/profile");
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
+});
      
 
     app.get("/login", (req,res) =>{
