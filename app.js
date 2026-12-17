@@ -7,6 +7,8 @@ const bcrypt = require("bcrypt")
 const cookieParser = require("cookie-parser")
 const jwt = require("jsonwebtoken")
 const post = require("./models/post")
+const crypto = require('crypto')
+const multer = require("multer")
 
 app.set("view engine","ejs" )
 
@@ -14,6 +16,30 @@ app.use(express.urlencoded({extended:true}))
 app.use(express.static(path.join(__dirname,"public")))
 app.use(express.json())
 app.use(cookieParser())
+
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './public/image/uploads')
+  },
+  filename: function (req, file, cb) {
+    crypto.randomBytes(16, function (err, raw) {
+        const fn = raw.toString("hex") + path.extname(file.originalname)
+      if (err) return cb(err)
+      cb(null, fn )
+    })
+  }
+})
+
+const upload = multer({ storage: storage })
+
+app.get('/test',(req,res)=>{
+    res.render('test')
+})
+app.post("/upload",upload.single("image"),(req,res)=>{
+    console.log(req.file)
+})
+
 
 app.get("/",(req,res)=>{
     res.render("index")
@@ -148,6 +174,9 @@ app.get("/delete/:id" ,isLoggedIn,async(req,res) =>{
         res.status(500).send(err.message)  
     }
 })
+
+    
+
      
 
     app.get("/login", (req,res) =>{
