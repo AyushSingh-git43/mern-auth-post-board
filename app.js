@@ -126,6 +126,28 @@ app.post("/update/:id", isLoggedIn, async (req, res) => {
     res.status(500).send(err.message);
   }
 });
+
+app.get("/delete/:id" ,isLoggedIn,async(req,res) =>{
+    try{
+    let post = await postModel.findById(req.params.id);
+    if(!post){
+        return res.status(401).send("post not found");
+    }
+    const user = await userModel.findOne({email:req.user.email});
+    if(!user){
+        return res.status(401).send("user not found")
+    }
+    if(post.user.toString() !== user._id.toString()){
+        return res.status(401).send("not authorized to delete this post")
+    }
+    await postModel.findByIdAndDelete(post._id);
+    await userModel.findByIdAndUpdate(user._id,{$pull: {posts:post._id}});
+    res.redirect("/profile")
+
+    }catch(err){
+        res.status(500).send(err.message)  
+    }
+})
      
 
     app.get("/login", (req,res) =>{

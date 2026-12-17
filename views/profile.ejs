@@ -43,6 +43,7 @@
     
                                 <a href="/like/<%= post._id %>" class="text-sky-400 font-bold hover:text-sky-300">👍 <%= post.likes.indexOf(user._id) === -1 ? "Like" : "unlike" %></a>
                                 <a href="/edit/<%= post._id %>" class="text-sky-400 font-bold hover:text-sky-300">Edit</a>
+                                <a href="/delete/<%= post._id %>" class="text-red-600 font-bold hover:text-red-700 "> Delete </a>
                             </div>
                         </div>
                     <% }) %>
