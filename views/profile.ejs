@@ -11,10 +11,16 @@
         <div class="flex justify-end">
             <a class="rounded-md px-4 py-2 bg-red-500 hover:bg-red-600 mb-5 text-sm font-medium" href="/logout">Logout</a>
         </div>
+        <div class="flex items-center gap-3 border-b-2 border-zinc-600 pb-2 w-fit mt-6">
+    <div class="w-10 h-10 rounded-lg  shrink-0 overflow-hidden">
+        <img class="w-full h-full object-cover" src="/image/uploads/<%= user.profilepic %>" alt="Profile picture" >
+    </div>
+    <h1 class="text-4xl font-bold">
+        <span class="text-blue-600">Hello</span>, <%= user ? user.userName : "Guest" %> 👋
+    </h1>
+</div>
 
-        <h1 class="text-4xl font-bold border-b-2 border-zinc-600 pb-2 w-fit mt-6">
-            <span class="text-blue-600">Hello</span>, <%= user ? user.userName : "Guest" %> 👋
-        </h1>
+       
         <p class="mt-2 text-zinc-300">You can create a new post.</p>
 
         <form action="/post" method="POST">
@@ -40,7 +46,6 @@
                             <p class="mt-2 text-zinc-200 break-words"><%= post.content %></p>
                             <small class="text-sm inline-block mt-4 "> <%= post.likes.length %> Likes </small>
                             <div class="flex gap-4 mt-5 text-sm">
-    
                                 <a href="/like/<%= post._id %>" class="text-sky-400 font-bold hover:text-sky-300">👍 <%= post.likes.indexOf(user._id) === -1 ? "Like" : "unlike" %></a>
                                 <a href="/edit/<%= post._id %>" class="text-sky-400 font-bold hover:text-sky-300">Edit</a>
                                 <a href="/delete/<%= post._id %>" class="text-red-600 font-bold hover:text-red-700 "> Delete </a>
