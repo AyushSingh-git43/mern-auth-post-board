@@ -8,7 +8,8 @@ const cookieParser = require("cookie-parser")
 const jwt = require("jsonwebtoken")
 const post = require("./models/post")
 const crypto = require('crypto')
-const multer = require("multer")
+const upload = require("./config/multerconfig");
+
 
 app.set("view engine","ejs" )
 
@@ -18,32 +19,34 @@ app.use(express.json())
 app.use(cookieParser())
 
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, './public/image/uploads')
-  },
-  filename: function (req, file, cb) {
-    crypto.randomBytes(16, function (err, raw) {
-        const fn = raw.toString("hex") + path.extname(file.originalname)
-      if (err) return cb(err)
-      cb(null, fn )
-    })
-  }
-})
-
-const upload = multer({ storage: storage })
-
-app.get('/test',(req,res)=>{
-    res.render('test')
-})
-app.post("/upload",upload.single("image"),(req,res)=>{
-    console.log(req.file)
-})
-
-
 app.get("/",(req,res)=>{
     res.render("index")
 })
+app.get("/profile/upload",(re,res)=>{
+    res.render("profileupdate")
+});
+app.post("/upload", isLoggedIn, upload.single("image"), async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).send("No file uploaded");
+        }
+
+        const user = await userModel.findOne({ email: req.user.email });
+        if (!user) {
+            return res.status(404).send("User not found");
+        }
+
+        user.profilepic = req.file.filename;
+        await user.save();
+
+        console.log(req.file);
+        return res.redirect("/profile");
+    } catch (err) {
+        console.error(err);
+        return res.status(500).send(err.message);
+    }
+});
+
 app.post("/register",async(req,res)=>{
     try{
     let{userName,email,password,age}= req.body
