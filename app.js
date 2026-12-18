@@ -104,8 +104,15 @@ app.post("/register",async(req,res)=>{
 });
    app.post("/post", isLoggedIn, async (req, res) => {
     try {
+        let content = (req.body.content || "").trim();
+       if (!content){
+        return res.status(400).send("you have to write something")
+       }
+
         let user = await userModel.findOne({ email: req.user.email });
-        let { content } = req.body;
+        if(!user){
+            return res.status(404).send("user not found")
+        }
 
         let post = await postModel.create({
             user: user._id,
@@ -114,7 +121,7 @@ app.post("/register",async(req,res)=>{
 
         user.posts.push(post._id);
         await user.save();
-
+        
         res.redirect("/profile");
     } catch (err) {
         res.status(500).send(err.message);
@@ -178,9 +185,6 @@ app.get("/delete/:id" ,isLoggedIn,async(req,res) =>{
     }
 })
 
-    
-
-     
 
     app.get("/login", (req,res) =>{
         res.render("login")
