@@ -29,3 +29,7 @@ A full-stack social posting and user authentication web application built with *
    # Uploaded profile pictures
    # User profile & post feed template
    # Express server & route handlers
+
+   ## Author
+
+- **Ayush Singh** — [@AyushSingh-git43](https://github.com/AyushSingh-git43)
